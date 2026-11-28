@@ -1,0 +1,25 @@
+MACE VACUUM CONVERGENCE TEST
+System: Hg adsorption on Au(111)
+Adsorption site: FCC
+Au slab: 4 x 4 x 4
+Model: MACE-MP medium
+Optimization: BFGS, fmax = 0.005 eV/A
+
+Vacuum = 12 A
+Clean slab energy: -198.71582338 eV
+Adsorbed system energy: -199.35418702 eV
+Hg reference energy: 0.09045627 eV
+Adsorption energy: -0.72881991 eV
+
+Vacuum = 15 A
+Clean slab energy: -198.71582338 eV
+Adsorbed system energy: -199.35418702 eV
+Hg reference energy: 0.09045627 eV
+Adsorption energy: -0.72881991 eV
+
+Energy difference: 0.000 meV
+
+Conclusion:
+The adsorption energy is unchanged when the vacuum
+is increased from 12 A to 15 A. A vacuum thickness
+of 12 A is sufficient for this MACE calculation.

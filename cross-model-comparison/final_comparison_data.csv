@@ -1,0 +1,17 @@
+Model,Initial_site,Adsorption_energy_eV,Hg_height_A
+ALIGNN,ontop,-0.5935,2.3652
+ALIGNN,bridge,-0.57245,2.3731
+ALIGNN,fcc,-0.59096,2.3657
+ALIGNN,hcp,-0.57306,2.3725
+NequIP,ontop,-0.26502,2.8739
+NequIP,bridge,-0.31751,2.5437
+NequIP,fcc,-0.34595,2.4337
+NequIP,hcp,-0.33804,2.4504
+MACE,ontop,-0.56776,2.6152
+MACE,bridge,-0.70843,2.4858
+MACE,fcc,-0.72882,2.4519
+MACE,hcp,-0.72491,2.4564
+MACE-D4,ontop,-0.9937,2.656
+MACE-D4,bridge,-1.17329,2.3665
+MACE-D4,fcc,-1.17381,2.3658
+MACE-D4,hcp,-1.16837,2.3748
