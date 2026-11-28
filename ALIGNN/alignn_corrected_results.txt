@@ -1,0 +1,14 @@
+ALIGNN-FF adsorption of Hg on Au(111)
+Model: alignn_ff_mptrj
+
+Reference energies:
+Clean Au(111): -208.0767517090 eV
+Isolated Hg:    +0.3276671171 eV
+
+Corrected adsorption energies:
+Ontop:  -0.593500 eV
+Bridge: -0.572455 eV
+FCC:    -0.590958 eV
+HCP:    -0.573059 eV
+
+All energies in eV.
