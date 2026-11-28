@@ -1,0 +1,13 @@
+Slab: 64 atoms, constraints: 1
+Loading ALIGNN model /home/sandali/.cache/atomgptlab/alignn_ff/alignn_ff_mptrj/best_model.pt on cpu
+High-symmetry sites (Cartesian x, y in A):
+  ontop : (  8.655,   4.997)
+  bridge: (  9.376,   3.748)
+  fcc   : ( 10.097,   4.164)
+  hcp   : ( 10.578,   3.331)
+Site ontop : E_ads = -0.593 eV | Hg final (x, y, z) = ( 10.11,   5.81,  21.94)
+Site bridge: E_ads = -0.572 eV | Hg final (x, y, z) = ( 10.08,   4.15,  21.94)
+Site fcc   : E_ads = -0.573 eV | Hg final (x, y, z) = ( 10.10,   4.16,  21.94)
+Site hcp   : E_ads = -0.572 eV | Hg final (x, y, z) = ( 10.12,   4.16,  21.94)
+
+Most stable site: ontop (-0.593 eV)
