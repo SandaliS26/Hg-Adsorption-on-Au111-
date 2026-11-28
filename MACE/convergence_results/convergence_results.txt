@@ -1,0 +1,15 @@
+MACE FCC ADSORPTION CONVERGENCE TESTS
+Vacuum = 12 Angstrom; fmax = 0.005 eV/Angstrom
+
+Isolated Hg reference energy = 0.09045627 eV
+
+thickness_3layers, size=(4, 4, 3)
+Clean slab energy = -146.90877167 eV
+Adsorbed energy = -147.54654474 eV
+Adsorption energy = -0.72822935 eV
+
+lateral_3x3, size=(3, 3, 4)
+Clean slab energy = -111.77765065 eV
+Adsorbed energy = -112.41405791 eV
+Adsorption energy = -0.72686353 eV
+
