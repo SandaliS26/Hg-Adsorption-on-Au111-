@@ -32,7 +32,7 @@ def get_alignn_calculator(device: str = "cpu") -> AlignnAtomwiseCalculator:
 def build_au111_slab(a: float = 4.08,
                      size=(4, 4, 4),
                      vacuum: float = 12.0) -> Atoms:
-    """Construct an Au(111) slab and fix the bottom two layers."""
+    """Construct an Au(111) slab and fix the bottom layer."""
     slab = fcc111('Au', size=size, a=a, vacuum=vacuum)
 
     z_coords = slab.get_positions()[:, 2]
@@ -50,52 +50,40 @@ def _cross2d(u, v):
     """Scalar 2D cross product: u_x * v_y - u_y * v_x."""
     return u[0] * v[1] - u[1] * v[0]
 
-
 def get_high_symmetry_sites(slab: Atoms):
-    """Return Cartesian (x, y) positions of ontop, bridge, fcc, hcp sites.
+    """Return periodic ontop, bridge, FCC and HCP sites."""
 
-    Sites are built from the actual top-layer atom positions so that
-    they are geometrically distinct in the ASE fcc111 convention.
-    """
     positions = slab.get_positions()
     z = positions[:, 2]
 
-    # Top layer atoms (within 0.5 A of the maximum z)
-    top_mask = z > (z.max() - 0.5)
-    top_xy = positions[top_mask][:, :2]
+    levels = np.sort(np.unique(np.round(z, 3)))
+    top = positions[np.isclose(z, levels[-1], atol=0.01, rtol=0)]
+    second = positions[np.isclose(z, levels[-2], atol=0.01, rtol=0)]
+    third = positions[np.isclose(z, levels[-3], atol=0.01, rtol=0)]
 
-    # Reference atom: top-layer atom closest to the in-plane cell center
-    cell_xy = slab.cell[:2, :2]
-    center = cell_xy.sum(axis=0) / 2.0
-    dists = np.linalg.norm(top_xy - center, axis=1)
-    ref = top_xy[np.argmin(dists)]
+    ref = top[0, :2]
 
-    # In-plane neighbour vectors from the reference atom
-    vecs = top_xy - ref
-    lengths = np.linalg.norm(vecs, axis=1)
-    keep = lengths > 0.1
-    vecs = vecs[keep]
-    lengths = lengths[keep]
-    order = np.argsort(lengths)
-    vecs = vecs[order]
+    # Primitive vectors of the Au(111) surface lattice
+    a1 = np.array([2.885, 0.0])
+    a2 = np.array([1.4425, 2.498])
 
-    # Nearest neighbour (a1) and a second, non-collinear neighbour (a2)
-    a1 = vecs[0]
-    a2 = None
-    for v in vecs[1:]:
-        if abs(_cross2d(a1, v)) > 0.1:
-            a2 = v
-            break
-    if a2 is None:
-        raise RuntimeError("Could not find a second non-collinear neighbour.")
+    ontop = ref
+    bridge = ref + 0.5 * a1
 
-    sites = {
-        "ontop":  ref + np.array([0.0, 0.0]),
-        "bridge": ref + 0.5 * a1,
-        "fcc":    ref + (a1 + a2) / 3.0,
-        "hcp":    ref + (2.0 * a1 + a2) / 3.0,
+    # Hollow above a third-layer Au atom = FCC
+    fcc = ref + (a1 + a2) / 3.0
+
+    # Hollow above a second-layer Au atom = HCP
+    hcp = ref + 2.0 * (a1 + a2) / 3.0
+
+    return {
+        "ontop": tuple(ontop),
+        "bridge": tuple(bridge),
+        "fcc": tuple(fcc),
+        "hcp": tuple(hcp),
     }
-    return {k: tuple(float(x) for x in v) for k, v in sites.items()}
+   
+ 
 
 
 # ----------------------------------------------------------------------
